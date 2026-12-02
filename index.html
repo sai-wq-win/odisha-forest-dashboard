@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Odisha Forest &amp; Biodiversity Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand-link" aria-label="Odisha Forest &amp; Biodiversity Explorer home">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-7"/>
+            <path d="M17 15H7l2-5H7.5L12 3l4.5 7H15l2 5Z"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <div class="brand-title" data-i18n="brandTitle">Odisha Forest Explorer</div>
+          <div class="brand-sub" id="brand-status-sub">30 districts · Loading baseline…</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary sections">
+        <a href="#overview" class="nav-link active" data-nav="overview" data-i18n="navOverview">Overview</a>
+        <a href="#map" class="nav-link" data-nav="map" data-i18n="navMap">Map</a>
+        <a href="#forest" class="nav-link" data-nav="forest" data-i18n="navForest">Forest</a>
+        <a href="#biodiversity" class="nav-link" data-nav="biodiversity" data-i18n="navBio">Biodiversity</a>
+        <a href="#species-gallery" class="nav-link" data-nav="species-gallery" data-i18n="navSpecies">Species</a>
+        <a href="#detail" class="nav-link" data-nav="detail" data-i18n="navDetail">Profile</a>
+        <a href="#methodology" class="nav-link" data-nav="methodology" data-i18n="navMethods">Methodology</a>
+      </nav>
+
+      <div class="header-tools">
+        <button id="cmd-open-btn" type="button" class="tool-btn hide-sm" title="Search districts and commands (Ctrl+K or /)" aria-label="Open quick search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span data-i18n="searchShort">Search</span>
+          <kbd class="kbd-hint">Ctrl+K</kbd>
+        </button>
+        <button id="lang-toggle" type="button" class="tool-btn" aria-pressed="false" title="Switch English / Odia interface labels">ଓଡ଼ିଆ</button>
+        <button id="theme-toggle" type="button" class="tool-btn icon-only" aria-pressed="false" title="Toggle light or dark theme" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="sound-toggle" type="button" class="tool-btn icon-only" aria-pressed="false" title="Toggle subtle UI chimes" aria-label="Toggle sound effects">
+          <svg id="sound-icon-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+          <svg id="sound-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="tour-start-btn" type="button" class="tool-btn accent-btn hide-sm" title="Start guided 9-step tour">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span data-i18n="tourBtn">Tour</span>
+        </button>
+        <button id="help-open-btn" type="button" class="tool-btn icon-only" title="Help guide &amp; keyboard shortcuts (?)" aria-label="Open help guide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </button>
+        <button id="mobile-nav-btn" type="button" class="tool-btn icon-only mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ACTIVE DISTRICT CONTEXT BAR ================= -->
+  <div id="active-district-bar" class="bar-hidden" aria-live="polite">
+    <div class="active-bar-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span id="bar-dot" class="status-dot"></span>
+        <strong id="bar-name">Anugul</strong>
+        <span id="bar-meta" class="text-muted">IN-OR-ANU · Central Tableland · Loading…</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span><span class="text-muted" data-i18n="barCanopy">Canopy:</span> <strong class="tnum" id="bar-cover">—</strong></span>
+        <span><span class="text-muted" data-i18n="barLoss">Loss (2001–25):</span> <strong class="tnum" id="bar-loss">—</strong></span>
+        <span><span class="text-muted" data-i18n="barGbif">GBIF:</span> <strong class="tnum" id="bar-gbif">—</strong></span>
+        <button id="bar-spotlight-btn" type="button" class="tool-btn" style="height:28px;font-size:11.5px" data-i18n="spotlightBtn">Spotlight</button>
+        <button id="bar-detail-btn" type="button" class="tool-btn" style="height:28px;font-size:11.5px" data-i18n="profileBtn">Full Brief ↓</button>
+        <button id="ribbon-clear" type="button" class="tool-btn" style="height:28px;font-size:11.5px" data-i18n="clearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO & KPI BAND ================= -->
+    <section id="overview" class="hero-section page-wrap">
+      <div class="hero-top">
+        <div class="eyebrow" data-i18n="heroEyebrow">Open ecological baseline · Hansen GFC 2025 v1.13 &amp; GBIF DwC-A Pipeline</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px" id="status-pills-wrap">
+          <span class="badge-pill accent" id="pill-forest-status"><span class="status-dot soft-pulse" aria-hidden="true"></span><span>Forest: 30/30 Hansen GFC v1.13</span></span>
+          <span class="badge-pill accent" id="pill-gbif-status"><span class="status-dot soft-pulse" aria-hidden="true"></span><span>GBIF: Verified DwC-A (30/30)</span></span>
+        </div>
+      </div>
+
+      <h1 class="hero-title" data-i18n="heroTitle">Tree cover, annual canopy loss, and documented biodiversity across Odisha’s thirty districts.</h1>
+      <p class="hero-subtitle" id="hero-subtitle" data-i18n="heroSubtitle">
+        Built directly on Survey of India 30-district boundaries, Hansen GFC 2000–2025 v1.13 rasters (30% primary &amp; 10% sensitivity canopy thresholds), and the processed Odisha GBIF Darwin Core Archive (0027038-261118162104854, 2000–2025, valid ≤1,000 m or unreported uncertainty retained with disclosure).
+      </p>
+
+      <div class="action-strip">
+        <label for="quick-district-jump" class="sr-only" style="position:absolute;left:-9999px">Jump to district</label>
+        <select id="quick-district-jump" class="action-select" aria-label="Jump to district"></select>
+        <button id="hero-spotlight-btn" type="button" class="btn-primary">
+          <span data-i18n="openSpotlight">Open district spotlight</span>
+        </button>
+        <button id="hero-tour-btn" type="button" class="btn-secondary">
+          <span data-i18n="startTour">Start 2-minute tour</span>
+        </button>
+        <button id="hero-help-btn" type="button" class="btn-secondary">
+          <span data-i18n="openHelp">Open help guide</span>
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiDistLabel">Districts in scope</div>
+          <div class="kpi-value tnum" id="kpi-districts">30</div>
+          <div class="kpi-meta" id="kpi-districts-meta">30/30 processed · GFC v1.13</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label" id="kpi-cover-label">Statewide baseline canopy</div>
+          <div class="kpi-value tnum" id="kpi-cover">—</div>
+          <div class="kpi-meta" id="kpi-cover-meta">30-district sum (&gt;=30% threshold)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiAreaLabel">Baseline canopy area</div>
+          <div class="kpi-value tnum" id="kpi-forestha">—</div>
+          <div class="kpi-meta" id="kpi-forestha-meta">Real Hansen GFC v1.13 ha</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiLossLabel">Cumulative loss (2001–25)</div>
+          <div class="kpi-value tnum text-clay" id="kpi-loss">—</div>
+          <div class="kpi-meta" id="kpi-loss-meta">30-district stand-replacing loss</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiGbifLabel">Eligible GBIF records</div>
+          <div class="kpi-value tnum" id="kpi-records">—</div>
+          <div class="kpi-meta" id="kpi-records-meta">DwC-A 0027038-261118162104854</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiSppLabel">Odisha unique species</div>
+          <div class="kpi-value tnum" id="kpi-species">—</div>
+          <div class="kpi-meta" id="kpi-species-meta">Presence-only · QC filtered</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= DISTRICT MAP EXPLORER ================= -->
+    <section id="map" class="section-block page-wrap reveal">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" data-i18n="mapEyebrow">Spatial Overview · EPSG:4326 Real Polygons</div>
+          <h2 class="section-title" data-i18n="mapTitle">District explorer</h2>
+          <p class="section-lead" data-i18n="mapLead">Click any of Odisha’s 30 districts to inspect baseline tree cover, annual canopy loss playback (2001–2025), and QC-filtered GBIF coverage. Drag or scroll to zoom around coastal &amp; interior boundaries.</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <div class="seg-group" id="loss-unit-group" role="group" aria-label="Loss metric unit">
+            <button type="button" class="seg-btn active" data-unit="ha" aria-pressed="true">ha</button>
+            <button type="button" class="seg-btn" data-unit="pct" aria-pressed="false">% forest</button>
+          </div>
+          <div class="seg-group" id="map-mode-group" role="group" aria-label="Map layer mode">
+            <button type="button" class="seg-btn active" data-layer="forest" aria-pressed="true" data-i18n="layerForest">Forest cover</button>
+            <button type="button" class="seg-btn" data-layer="loss" aria-pressed="false" data-i18n="layerLoss">Forest loss</button>
+            <button type="button" class="seg-btn" data-layer="gbif" aria-pressed="false" data-i18n="layerGbif">Biodiversity</button>
+            <button type="button" class="seg-btn" data-layer="coverage" aria-pressed="false" data-i18n="layerCoverage">Data readiness</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="zone-pills" class="zone-pills" role="group" aria-label="Filter by physiographic zone" style="margin-bottom:14px">
+        <button type="button" class="zone-pill active" data-zone="all" aria-pressed="true">All Odisha (30)</button>
+        <button type="button" class="zone-pill" data-zone="Northern Plateau" aria-pressed="false">Northern Plateau (4)</button>
+        <button type="button" class="zone-pill" data-zone="Eastern Ghats" aria-pressed="false">Eastern Ghats (8)</button>
+        <button type="button" class="zone-pill" data-zone="Central Tableland" aria-pressed="false">Central Tableland (4)</button>
+        <button type="button" class="zone-pill" data-zone="Western Uplands" aria-pressed="false">Western Uplands (5)</button>
+        <button type="button" class="zone-pill" data-zone="Coastal Plains" aria-pressed="false">Coastal Plains (9)</button>
+      </div>
+
+      <div class="map-workspace">
+        <div class="surface-card map-card reveal reveal-delay-1">
+          <div id="habitat-banner" class="callout-amber" hidden style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px">
+            <span id="habitat-banner-text"></span>
+            <button id="habitat-banner-clear" type="button" class="tool-btn" style="height:26px;font-size:11px">Clear highlight ✕</button>
+          </div>
+          <div class="map-controls-bar">
+            <span class="badge-pill" id="map-active-mode-pill">Layer: Baseline canopy (&gt;=30%)</span>
+            <span class="text-muted" style="font-size:12px" id="map-zoom-status">Zoom 1.0× · Drag or scroll to zoom</span>
+          </div>
+
+          <div class="map-stage" id="map-stage">
+            <svg id="district-map" viewBox="0 0 680 540" role="img" aria-label="Interactive map of all 30 districts of Odisha">
+              <defs>
+                <pattern id="pending-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="var(--pending-fill)"></rect>
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="var(--pending-stripe)" stroke-width="2.5"></line>
+                </pattern>
+                <pattern id="pending-zero-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <rect width="8" height="8" fill="var(--surface2)"></rect>
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="var(--pending-stripe)" stroke-width="2"></line>
+                </pattern>
+              </defs>
+              <g id="map-viewport">
+                <g id="map-deco-layer" pointer-events="none" aria-hidden="true">
+                  <path d="M510 474 Q576 460 644 474" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="3 4"></path>
+                </g>
+                <g id="map-paths-layer"></g>
+                <g id="map-labels-layer"></g>
+                <g id="map-ripple-layer"></g>
+              </g>
+            </svg>
+
+            <div class="map-zoom-controls" aria-label="Map zoom controls">
+              <button id="zoom-in" type="button" class="map-zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+              <button id="zoom-out" type="button" class="map-zoom-btn" title="Zoom out" aria-label="Zoom out">−</button>
+              <button id="zoom-reset" type="button" class="map-zoom-btn" title="Reset view" aria-label="Reset map zoom and pan" style="font-size:11px">1:1</button>
+            </div>
+
+            <div class="map-compass" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 17 20 12 16 7 20"/></svg>
+              <span>N</span>
+            </div>
+            <div class="map-bay-label" aria-hidden="true">BAY OF BENGAL</div>
+            <div id="map-tooltip" class="map-tooltip" hidden></div>
+          </div>
+
+          <div class="map-footer-controls">
+            <div class="legend-bar-wrap" id="map-legend"></div>
+
+            <div class="year-player" id="year-player-box">
+              <button id="play-btn" type="button" class="tool-btn accent-btn icon-only" style="height:30px;width:30px" title="Play or pause 2001–2025 loss animation" aria-label="Play 2001 to 2025 loss animation">
+                <svg id="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="margin-left:1px"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <svg id="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <label for="year-slider" class="text-muted" style="font-size:12px;white-space:nowrap">
+                <span data-i18n="yearLabel">Loss year:</span>
+                <strong id="year-readout" class="tnum" style="color:var(--ink)">2025</strong>
+              </label>
+              <input id="year-slider" class="year-slider" type="range" min="2001" max="2025" step="1" value="2025" aria-label="Select Hansen forest loss year from 2001 to 2025" />
+              <span class="kbd-hint">2001–2025</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="map-sidebar">
+          <div class="surface-card selection-card" id="map-selection">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="callout-warn" id="map-provenance-callout">
+            <strong>Scientific Honesty Guardrail:</strong> Forest statistics follow the Hansen GFC v1.13 mapped-land denominator (<code class="font-mono">datamask == 1</code>). GBIF biodiversity metrics reflect presence-only records and are strongly shaped by uneven observer sampling effort — never treat lower counts as true ecological absence.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FOREST DYNAMICS ================= -->
+    <section id="forest" class="section-block page-wrap reveal">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" data-i18n="forestEyebrow">Hansen GFC 2000–2025 v1.13 · Clipped District Outputs</div>
+          <h2 class="section-title" data-i18n="forestTitle">Forest dynamics &amp; annual canopy loss</h2>
+          <p class="section-lead" data-i18n="forestLead">Compare the primary ≥30% canopy threshold against the ≥10% open-canopy sensitivity definition across processed districts, inspect 2001–2025 annual loss pulses, and compare any two districts side by side.</p>
+        </div>
+
+        <div class="seg-group" id="threshold-toggle-group" role="group" aria-label="Canopy cover threshold">
+          <button type="button" class="seg-btn active" data-threshold="30" aria-pressed="true">&gt;=30% Primary</button>
+          <button type="button" class="seg-btn" data-threshold="10" aria-pressed="false">&gt;=10% Sensitivity</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="forest-threshold-cards" style="margin-bottom:18px"></div>
+
+      <div class="grid-2-asym">
+        <div class="surface-card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="canopyRankTitle">District canopy ranking</h3>
+              <div class="text-muted" style="font-size:12px" id="canopy-rank-sub">All 30 processed districts ranked cleanly</div>
+            </div>
+            <span class="badge-pill accent tnum" id="canopy-thr-badge">&gt;=30%</span>
+          </div>
+          <div id="canopy-list" class="scroll-list editorial-scroll"></div>
+        </div>
+
+        <div class="surface-card card-pad">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="lossChartTitle">Annual tree-cover loss trajectory</h3>
+              <div class="text-muted" style="font-size:12px" id="loss-chart-sub">Selected district vs statewide sum · dashed line marks 2010–11 GFC v1.13 break</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div class="seg-group" id="loss-range-group">
+                <button type="button" class="seg-btn active" data-range="all" aria-pressed="true">2001–25</button>
+                <button type="button" class="seg-btn" data-range="recent" aria-pressed="false">2015–25</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer">
+                <input type="checkbox" id="toggle-ma" checked />
+                <span>3-yr avg</span>
+              </label>
+            </div>
+          </div>
+          <div id="loss-chart" style="position:relative"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="surface-card card-pad">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="compareTitle">A / B district comparison</h3>
+              <div class="text-muted" style="font-size:12px" id="compare-sub">Normalized comparison across canopy, 25-yr loss &amp; GBIF records</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <select id="compare-a" class="action-select" style="min-width:130px;height:32px;font-size:12px" aria-label="District A"></select>
+              <button id="compare-swap" type="button" class="tool-btn icon-only" style="height:32px;width:32px" title="Swap A and B" aria-label="Swap comparison districts">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              </button>
+              <select id="compare-b" class="action-select" style="min-width:130px;height:32px;font-size:12px" aria-label="District B"></select>
+            </div>
+          </div>
+          <div id="compare-chart"></div>
+        </div>
+
+        <div class="surface-card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <span class="badge-pill amber" style="margin-bottom:10px">Hansen Methodological Distinction</span>
+            <h3 class="font-display" style="margin:0 0 8px;font-size:1.15rem">Stand-replacing loss is not permanent deforestation</h3>
+            <p class="text-muted" style="margin:0;font-size:13px;line-height:1.58">
+              Hansen GFC <code class="font-mono">lossyear</code> detects complete removal of canopy cover at 30 m Landsat pixel scale — including rotational timber harvesting, plantation cycles, shifting cultivation fallows, cyclones (e.g. Fani 2019 in coastal Puri), and forest fires — without tracking subsequent regrowth. Furthermore, GFC v1.13 reprocessed post-2011 years (2011–2012 post-2011 reprocessed interval before Landsat 8 integration; Landsat 8 OLI from 2013; Landsat 9 from 2022), so pre-2011 vs post-2011 levels require cautious interpretation.
+            </p>
+          </div>
+          <div class="surface-soft" style="padding:12px 14px;font-size:12px;color:var(--muted)" id="forest-pilot-note">
+            Active threshold metrics are strictly computed on native EPSG:4326 Hansen GFC pixels using row-wise WGS84 ellipsoidal geodesic pixel areas clipped to Survey of India district boundaries.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BIODIVERSITY & SAMPLING ================= -->
+    <section id="biodiversity" class="section-block page-wrap reveal">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" data-i18n="bioEyebrow">GBIF Occurrences &amp; Sampling Effort · DwC-A Pipeline</div>
+          <h2 class="section-title" data-i18n="bioTitle">Biodiversity occurrences &amp; taxonomic structure</h2>
+          <p class="section-lead" data-i18n="bioLead">Lower documented GBIF counts in a district reflect uneven survey and citizen-science reporting effort — not ecological absence. Explore taxonomic shares, QC exclusions, and effort-vs-richness patterns.</p>
+        </div>
+      </div>
+
+      <div class="callout-amber" id="synthetic-gbif-banner" style="margin-bottom:18px">
+        <strong>GBIF Presence-Only Caveat:</strong> Counts below (<strong id="bio-banner-counts">Loading GBIF QC counts…</strong>) reflect QC-filtered presence-only occurrences (<code class="font-mono">2000–2025</code>, valid <code class="font-mono">≤1,000 m</code> or unreported uncertainty retained with disclosure) and remain strongly shaped by observer effort (eBird accounts for &gt;90% of raw rows).
+      </div>
+
+      <div class="grid-2-asym">
+        <div class="surface-card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="richnessTitle">District GBIF eligibility ranking</h3>
+              <div class="text-muted" id="richness-sub" style="font-size:12px">Search all 30 districts · presence-only effort varies widely</div>
+            </div>
+            <input id="richness-search" type="search" class="action-select" style="min-width:140px;height:32px;font-size:12px" placeholder="Filter district..." aria-label="Filter districts in richness list" />
+          </div>
+          <div id="richness-list" class="scroll-list editorial-scroll"></div>
+        </div>
+
+        <div class="surface-card card-pad" style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="taxaTitle">Taxonomic group share (eligible GBIF)</h3>
+              <span class="text-muted" style="font-size:12px" id="taxa-hover-readout">Hover a segment to inspect count</span>
+            </div>
+            <div id="taxonomy-stacked"></div>
+            <div id="taxonomy-legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--line-soft);padding-top:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="qcWaterfallTitle">GBIF QC pipeline funnel &amp; basis of record</h3>
+              <span class="badge-pill" id="qc-summary-pill">QC Funnel</span>
+            </div>
+            <div id="qc-funnel-chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="surface-card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <div>
+              <h3 style="margin:0;font-size:15px;font-weight:600" data-i18n="scatterTitle">Sampling effort vs documented species</h3>
+              <div class="text-muted" style="font-size:12px">Eligible occurrences vs unique species across all 30 districts</div>
+            </div>
+            <span class="badge-pill">Hover / click points</span>
+          </div>
+          <div id="scatter-chart" style="position:relative"></div>
+          <div class="surface-soft" style="margin-top:12px;padding:12px 14px;font-size:12px;line-height:1.5;color:var(--muted)" id="scatter-how-to-read">
+            <strong style="color:var(--ink)">How to read this plot:</strong> Each point represents one district. Horizontal position shows eligible GBIF occurrence volume (sampling effort) and vertical position shows documented unique species (`speciesKey` count). Steep early curves and high coastal outliers reflect uneven observer coverage, not intrinsic biodiversity alone.
+          </div>
+        </div>
+
+        <div class="surface-card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:600" data-i18n="qualityIndicatorsTitle">Verification QC &amp; sampling-bias indicators</h3>
+            <div id="quality-list" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+          <div class="callout-warn" style="font-size:12px">
+            <strong>Sampling-Bias Caution:</strong> Citizen-science and museum records cluster near roads, research stations, and protected sanctuaries (e.g. Similipal, Chilika, Satkosia). Lower record counts do not prove lower real biodiversity.
+          </div>
+        </div>
+      </div>
+
+      <!-- Illustrated Wildlife Gallery (explicitly illustrative context — zero fabricated live counts) -->
+      <div id="species-gallery" class="surface-card card-pad reveal" style="margin-top:24px;position:relative;overflow:hidden">
+        <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+          <span class="leaf" style="color:var(--leaf1)"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C4 4 2 8 2 12c0 2 2 4 4 4 4 0 8-4 10-8C12 4 10 2 8 0z"/></svg></span>
+          <span class="leaf" style="color:var(--leaf2)"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C4 4 2 8 2 12c0 2 2 4 4 4 4 0 8-4 10-8C12 4 10 2 8 0z"/></svg></span>
+          <span class="leaf" style="color:var(--leaf3)"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C4 4 2 8 2 12c0 2 2 4 4 4 4 0 8-4 10-8C12 4 10 2 8 0z"/></svg></span>
+        </div>
+        <div style="position:relative">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div class="eyebrow" data-i18n="galleryEyebrow">Iconic Odisha Fauna · Illustrated Reference</div>
+              <h3 class="font-display" style="margin:0;font-size:1.35rem;font-weight:600" data-i18n="galleryTitle">Species gallery</h3>
+              <p class="text-muted" style="margin:4px 0 0;font-size:12.5px" data-i18n="gallerySub">Custom illustrated Odisha conservation wildlife medallions. Biome context only — not live wildlife observation counts.</p>
+            </div>
+            <span class="badge-pill amber">Illustrative Reference · Not Live Counts</span>
+          </div>
+          <div class="species-grid" id="species-grid"></div>
+          <p class="text-muted" style="margin:14px 0 0;font-size:12px" data-i18n="galleryFoot">Click “Highlight habitat” to shade illustrative physiographic zones on the map, or “Details” to expand habitat notes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DISTRICT PROFILE & PRINT BRIEF ================= -->
+    <section id="detail" class="section-block page-wrap reveal">
+      <div class="section-header" id="detail-actions">
+        <div>
+          <div class="eyebrow" data-i18n="detailEyebrow">Selected District Evidence Sheet</div>
+          <h2 class="section-title" data-i18n="detailTitle">District profile &amp; print-ready brief</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px" id="detail-quick-picks">
+            <button type="button" class="zone-pill" data-pick="anugul">Anugul</button>
+            <button type="button" class="zone-pill" data-pick="puri">Puri</button>
+            <button type="button" class="zone-pill" data-pick="mayurbhanj">Mayurbhanj</button>
+            <button type="button" class="zone-pill" data-pick="kandhamal">Kandhamal</button>
+            <button type="button" class="zone-pill" data-pick="khordha">Khordha</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px" id="detail-action-btns">
+          <button id="detail-spotlight-btn" type="button" class="btn-secondary">Open Spotlight</button>
+          <button id="detail-compare-btn" type="button" class="btn-secondary">Load in A/B Compare</button>
+          <button id="detail-print-btn" type="button" class="btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="printBrief">Print 1-Page Brief</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-placeholder" class="surface-subtle" hidden style="padding:36px 20px;text-align:center;border-style:dashed">
+        <p class="text-muted" style="margin:0 0 12px">No district selected. Pick a district on the map, ranking lists, or jump straight to a featured district:</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+          <button type="button" class="zone-pill" data-pick="anugul">Anugul</button>
+          <button type="button" class="zone-pill" data-pick="puri">Puri</button>
+          <button type="button" class="zone-pill" data-pick="mayurbhanj">Mayurbhanj</button>
+        </div>
+      </div>
+      <div id="detail-panel" class="surface-card card-pad"></div>
+    </section>
+
+    <!-- ================= DATA TABLE, METHODOLOGY & EXPORT ================= -->
+    <section id="methodology" class="section-block page-wrap reveal">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" data-i18n="methodsEyebrow">Provenance, Reproducibility &amp; Open Export</div>
+          <h2 class="section-title" data-i18n="methodsTitle">Methodology, guardrails &amp; 30-district registry</h2>
+          <p class="section-lead">Complete transparency on data readiness tiers, coordinate reference systems, SHA-256 checksums, and downloadable CSV / JSON slices.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button id="export-csv-btn" type="button" class="btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span data-i18n="exportCsv">Export CSV (30 districts)</span>
+          </button>
+          <button id="export-json-btn" type="button" class="btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span data-i18n="exportJson">Export JSON Bundle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:18px" id="methodology-cards"></div>
+
+      <div class="surface-card card-pad" style="margin-bottom:18px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <div>
+            <h3 style="margin:0;font-size:15px;font-weight:600">All 30 Odisha Districts Registry</h3>
+            <div class="text-muted" style="font-size:12px">Click any row to focus that district across the map, charts, and evidence brief</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="table-search" type="search" class="action-select" style="min-width:180px;height:32px;font-size:12px" placeholder="Search district or zone..." aria-label="Search 30-district table" />
+            <select id="table-filter" class="action-select" style="min-width:145px;height:32px;font-size:12px" aria-label="Filter table status">
+              <option value="all">All (30 districts)</option>
+              <option value="forest_real">Forest Verified (30)</option>
+              <option value="forest_pending">Forest Pending</option>
+              <option value="gbif_nonzero">GBIF &gt; 0</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap editorial-scroll" style="max-height:360px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>District</th>
+                <th>ID</th>
+                <th>Physiographic Zone</th>
+                <th>Forest Status</th>
+                <th>Baseline Canopy</th>
+                <th>2001–25 Loss</th>
+                <th id="th-gbif-elig">GBIF Eligible</th>
+                <th id="th-gbif-spp">Species</th>
+              </tr>
+            </thead>
+            <tbody id="districts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="surface-card card-pad" id="provenance-box"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <div>
+        <strong>Odisha Forest &amp; Biodiversity Explorer</strong> · Real 30-district GIS geometry + Hansen GFC 2025 v1.13 + GBIF DwC-A QC pipeline
+      </div>
+      <div class="tnum" id="footer-build-meta">100% offline local assets · Zero external CDNs</div>
+    </div>
+  </footer>
+
+  <!-- ================= SPOTLIGHT MODAL ================= -->
+  <div id="spotlight-mask" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="spot-title">
+    <div id="spotlight-panel" class="modal-panel" style="overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+        <div class="sp-blob" style="top:-64px;right:-64px;width:240px;height:240px;background:var(--accent-faint);opacity:0.32"></div>
+        <div class="sp-blob" style="bottom:-78px;left:-64px;width:270px;height:270px;background:var(--amber);opacity:0.13;animation-delay:-4s"></div>
+      </div>
+      <div style="position:relative;z-index:2" id="spotlight-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= COMMAND PALETTE ================= -->
+  <div id="cmd-palette-mask" class="modal-mask" hidden role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="modal-panel" style="max-width:540px;padding:16px">
+      <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmd-input" type="text" style="flex:1;border:0;outline:0;background:transparent;font-size:14px" placeholder="Jump to any of 30 districts, zone, or command..." autocomplete="off" />
+        <button id="cmd-close-btn" type="button" class="kbd-hint">Esc</button>
+      </div>
+      <div id="cmd-results" class="editorial-scroll" style="max-height:340px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- ================= HELP DRAWER ================= -->
+  <div id="help-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="help-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Help guide and shortcuts">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div>
+        <div class="eyebrow">Field Manual</div>
+        <h2 class="font-display" style="margin:0;font-size:1.35rem">Explorer Help &amp; Shortcuts</h2>
+      </div>
+      <button id="help-close-btn" type="button" class="tool-btn icon-only" aria-label="Close help guide">✕</button>
+    </div>
+
+    <div class="surface-soft" style="padding:14px;margin-bottom:14px">
+      <strong style="font-size:13px">Keyboard Shortcuts</strong>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px;font-size:12.5px">
+        <span>Open Quick Search / Palette</span><kbd class="kbd-hint">Ctrl+K or /</kbd>
+        <span>Cycle Next / Previous District</span><kbd class="kbd-hint">[ / ]</kbd>
+        <span>Open District Spotlight</span><kbd class="kbd-hint">S</kbd>
+        <span>Play / Pause Loss Year Slider</span><kbd class="kbd-hint">Space (on map)</kbd>
+        <span>Open This Help Drawer</span><kbd class="kbd-hint">?</kbd>
+        <span>Close Active Modal / Tour</span><kbd class="kbd-hint">Esc</kbd>
+      </div>
+    </div>
+
+    <div id="help-faq-list" style="display:flex;flex-direction:column;gap:8px"></div>
+  </aside>
+
+  <!-- ================= MOBILE NAV DRAWER ================= -->
+  <div id="mobile-nav-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="mobile-nav-drawer" class="drawer-panel left" style="width:min(290px,84vw)" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)">
+      <strong class="font-display" style="font-size:1.1rem">Sections</strong>
+      <button id="mobile-nav-close" type="button" class="tool-btn icon-only" aria-label="Close menu">✕</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:8px" id="mobile-nav-links">
+      <a href="#overview" class="tool-btn mobile-nav-link" data-mobile-close>1. Overview &amp; KPIs</a>
+      <a href="#map" class="tool-btn mobile-nav-link" data-mobile-close>2. District Map (30)</a>
+      <a href="#forest" class="tool-btn mobile-nav-link" data-mobile-close>3. Forest Analytics</a>
+      <a href="#biodiversity" class="tool-btn mobile-nav-link" data-mobile-close>4. Biodiversity &amp; QC</a>
+      <a href="#species-gallery" class="tool-btn mobile-nav-link" data-mobile-close>5. Species Gallery</a>
+      <a href="#detail" class="tool-btn mobile-nav-link" data-mobile-close>6. District Profile</a>
+      <a href="#methodology" class="tool-btn mobile-nav-link" data-mobile-close>7. Methodology &amp; Export</a>
+      <hr style="border:0;border-top:1px solid var(--line);width:100%" />
+      <button id="mobile-search-trigger" type="button" class="btn-secondary">Quick Search (Ctrl+K)</button>
+      <button id="mobile-tour-trigger" type="button" class="btn-primary">Start Guided Tour</button>
+    </nav>
+  </aside>
+
+  <!-- ================= GUIDED TOUR ================= -->
+  <div id="tour-highlight" class="tour-highlight" hidden></div>
+  <div id="tour-pop" class="tour-pop" hidden role="dialog" aria-modal="false" aria-label="Guided tour step">
+    <div id="tour-arrow" class="tour-arrow" style="top:-6px;left:28px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <span class="tnum" id="tour-step-count" style="font-size:11px;opacity:0.75;color:var(--accent)">Step 1 / 9</span>
+      <button id="tour-close-btn" type="button" style="color:inherit;font-size:12px;text-decoration:underline;opacity:0.85" aria-label="End tour">Skip tour</button>
+    </div>
+    <h3 id="tour-title" class="font-display" style="margin:0 0 6px;font-size:1.05rem;color:#FFFFFF"></h3>
+    <p id="tour-desc" style="margin:0 0 12px;font-size:12.5px;line-height:1.5;opacity:0.9"></p>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="height:4px;flex:1;border-radius:999px;background:rgba(128,128,128,0.28);overflow:hidden">
+        <div id="tour-progress" style="height:100%;width:11.1%;border-radius:999px;background:var(--accent);transition:width 0.3s ease"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button id="tour-prev-btn" type="button" class="tool-btn" style="height:28px;font-size:12px">← Back</button>
+        <button id="tour-next-btn" type="button" class="tool-btn accent-btn" style="height:28px;font-size:12px">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
